@@ -12,17 +12,15 @@ plantilla común.
 
 ## 1. Completar al crear el repositorio
 
-- **Equipo:** nombre o identificador acordado.
+- **Equipo:** Daniel Espinosa y África Galindo (equipo de 2 personas).
 - **Integrantes y usuario GitHub:** completar la tabla.
 - **Responsabilidades/slices:** identificar quién se responsabiliza de cada
   evidencia; el trabajo puede revisarse en equipo.
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
-| Integrante 1 | `@usuario` | HTTP / traza |
-| Integrante 2 | `@usuario` | Endpoint y prueba TDD |
-| Integrante 3 | `@usuario` | Seguridad o error controlado |
-| Integrante 4 (si procede) | `@usuario` | Integración, documentación y apoyo |
+| Daniel Espinosa | `@DanielEpinosaAlberti` | Endpoint y TDD: `GET /api/info` |
+| África Galindo | pendiente de confirmar | HTTP (traza) y seguridad/error — pendiente |
 
 No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
 locales del equipo.
@@ -41,6 +39,10 @@ java -version
 En Windows, ejecuta `mvnw.cmd --version` y `mvnw.cmd test`. La plantilla debe
 pasar primero las tres pruebas existentes. En esta fase no se modifica aún la
 aplicación: confirma que el entorno y las pruebas de partida funcionan.
+
+Hay que usar un JDK 25 (en `java -version` tiene que salir la versión 25). Si
+el `java` del PATH es otra versión, se configura `JAVA_HOME` apuntando al
+JDK 25 de cada máquina antes de ejecutar Maven; no se versionan rutas locales.
 
 ## 3. Repartir y construir evidencias
 
@@ -90,10 +92,51 @@ y `documentacion`.
 - Aplicar la política de IA indicada en la tarea y las normas de UD1; no usar
   IA generativa para resolver o redactar esta actividad.
 
+## Estado de nuestro trabajo
+
+### Daniel Espinosa — endpoint y TDD (hecho)
+
+Empecé añadiendo el test de `GET /api/info` en `HelloControllerTest`
+(`servesApiInfo`) antes de tocar el controlador. Al ejecutarlo solo, falló
+porque la ruta todavía no existía:
+
+```text
+[ERROR] HelloControllerTest.servesApiInfo:45 Status expected:<200> but was:<404>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+```
+
+Después añadí el método mínimo en `HelloController`, igual en estilo a
+`/health`, devolviendo `application` = `hello-server` y `purpose` =
+`observe-server-execution`. Al volver a ejecutar `./mvnw test` pasaron las
+4 pruebas (las 3 iniciales más la nueva). Revisé el controlador y no hizo
+falta ningún cambio más, porque el método ya era lo mínimo.
+
+También arranqué la aplicación en el puerto 18080 y pedí el endpoint con
+`curl -i http://localhost:18080/api/info`. La respuesta fue un 200 con
+`Content-Type: application/json`, `Content-Length: 67` y este cuerpo:
+
+```json
+{"application":"hello-server","purpose":"observe-server-execution"}
+```
+
+### África Galindo — HTTP y seguridad/error (pendiente)
+
+Queda por hacer su parte; está detallada en `informe.md`. En resumen:
+
+- [ ] Capturar la petición y la respuesta de `GET /api/info` con `curl -i`
+      o un cliente REST, y explicar método, cabeceras, estado y cuerpo.
+- [ ] Probar una ruta inexistente (por ejemplo `/api/no-existe`) y anotar el
+      estado y el cuerpo reales de la respuesta.
+- [ ] Justificar una medida de seguridad relacionada con la traza o la
+      respuesta, redactando cualquier secreto como `<REDACTED>`.
+- [ ] Dejar una colección REST o instrucciones de Insomnia/Postman, sin
+      secretos, para repetir las peticiones.
+- [ ] Confirmar su usuario de GitHub en la tabla de arriba.
+
 ## Alcance del starter
 
 Incluye Spring Boot 4.0.5, JDK 25, Maven Wrapper, un controlador mínimo con
-HTML, JSON y `/health`, y tres pruebas verdes. No incluye la solución de
-`/api/info`, la práctica resuelta, respuestas de cuestionarios ni datos de
-alumnado. CRUD, persistencia, OpenAPI y autenticación completa quedan fuera de
-este ejercicio de UD1.
+HTML, JSON y `/health`, y tres pruebas verdes. Nuestro trabajo añade
+`/api/info` con su prueba (ver «Estado de nuestro trabajo»). CRUD,
+persistencia, OpenAPI y autenticación completa quedan fuera de este ejercicio
+de UD1.
