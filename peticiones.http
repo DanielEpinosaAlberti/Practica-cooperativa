@@ -1,0 +1,15 @@
+### Colección de peticiones — práctica cooperativa UD1
+### Base: http://localhost:18080 (arrancar la app primero, ver informe.md)
+### Sin secretos: ninguna petición usa cookies ni Authorization.
+
+### 1. Raíz — HTML con el saludo
+GET http://localhost:18080/
+
+### 2. Salud del servidor — JSON
+GET http://localhost:18080/health
+
+### 3. Info de la aplicación — JSON con application y purpose
+GET http://localhost:18080/api/info
+
+### 4. Ruta inexistente — debe responder 404 con error controlado
+GET http://localhost:18080/api/no-existe

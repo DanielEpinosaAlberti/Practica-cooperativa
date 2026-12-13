@@ -20,7 +20,7 @@ plantilla común.
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
 | Daniel Espinosa | `@DanielEpinosaAlberti` | Endpoint y TDD: `GET /api/info` |
-| África Galindo | pendiente de confirmar | HTTP (traza) y seguridad/error — pendiente |
+| África Galindo | `@afriiProgramacion` | HTTP (traza) y seguridad/error |
 
 No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
 locales del equipo.
@@ -85,8 +85,11 @@ y `documentacion`.
 
 - README del equipo actualizado con integrantes, slices, comandos y resultado
   de las pruebas.
-- Issue de entrega con enlaces y checklist completado.
-- Traza HTTP y cualquier colección/instrucción de cliente necesaria.
+- Issue de entrega con enlaces y checklist completado. Textos listos para
+  pegar en GitHub (entrega y issues por slice) en
+  [`borradores-issues.md`](borradores-issues.md).
+- Traza HTTP y cualquier colección/instrucción de cliente necesaria
+  ([`peticiones.http`](peticiones.http)).
 - Cada integrante entrega **individualmente en Moodle el enlace al mismo
   repositorio** y puede explicar su slice en la defensa de grupo.
 - Aplicar la política de IA indicada en la tarea y las normas de UD1; no usar
@@ -119,19 +122,30 @@ También arranqué la aplicación en el puerto 18080 y pedí el endpoint con
 {"application":"hello-server","purpose":"observe-server-execution"}
 ```
 
-### África Galindo — HTTP y seguridad/error (pendiente)
+### África Galindo — HTTP y seguridad/error (hecho)
 
-Queda por hacer su parte; está detallada en `informe.md`. En resumen:
+Arranqué yo misma la aplicación en el puerto 18080 con el comando de la
+sección 2 y usé `curl` como cliente HTTP desde otra terminal (detalle
+completo en `informe.md`).
 
-- [ ] Capturar la petición y la respuesta de `GET /api/info` con `curl -i`
-      o un cliente REST, y explicar método, cabeceras, estado y cuerpo.
-- [ ] Probar una ruta inexistente (por ejemplo `/api/no-existe`) y anotar el
-      estado y el cuerpo reales de la respuesta.
-- [ ] Justificar una medida de seguridad relacionada con la traza o la
-      respuesta, redactando cualquier secreto como `<REDACTED>`.
-- [ ] Dejar una colección REST o instrucciones de Insomnia/Postman, sin
-      secretos, para repetir las peticiones.
-- [ ] Confirmar su usuario de GitHub en la tabla de arriba.
+- [x] Capturé la petición y la respuesta de `GET /api/info` con `curl -i`
+      y `curl -v`. Petición: `GET /api/info HTTP/1.1` con `Host:
+      localhost:18080`. Respuesta: `200 OK`, `Content-Type:
+      application/json`, `Content-Length: 67` y el cuerpo
+      `{"purpose":"observe-server-execution","application":"hello-server"}`.
+- [x] Probé `/api/no-existe`: estado real `404 Not Found` con cuerpo JSON
+      `{"timestamp":"...","status":404,"error":"Not Found","path":"/api/no-existe"}`
+      y `Transfer-Encoding: chunked` (anotado de la traza, sin asumirlo).
+- [x] Medida de seguridad justificada: el error no incluye traza de pila ni
+      clases internas, así que conviene mantener el detalle de error al
+      mínimo (no activar `include-stacktrace`). Como mejora propuesta —no
+      implementada—, añadir `X-Content-Type-Options: nosniff`. No hay
+      cookies ni `Authorization` que redactar en estas trazas; si
+      aparecieran, irían como `<REDACTED>`.
+- [x] Colección sin secretos en [`peticiones.http`](peticiones.http)
+      (formato REST Client) y equivalente en `curl`/Postman/Insomnia en el
+      informe: `/api/info`, `/health` y `/api/no-existe`.
+- [x] Usuario de GitHub confirmado en la tabla: `@afriiProgramacion`.
 
 ## Alcance del starter
 
